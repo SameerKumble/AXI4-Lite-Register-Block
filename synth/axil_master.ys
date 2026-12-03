@@ -1,0 +1,14 @@
+# Yosys: synthesize the master and check what was built.
+# Run it from the kit folder:   yosys -s synth/axil_master.ys
+
+read_verilog rtl/axil_master.v
+hierarchy -check -top axil_master
+
+# Generic synthesis: gates, multiplexers and flip-flops, no particular FPGA.
+synth -top axil_master
+
+# Stop with an error on a latch or a signal with two drivers.
+select -assert-none t:$_DLATCH*
+check -assert
+
+stat -top axil_master

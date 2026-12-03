@@ -1,0 +1,14 @@
+# Yosys: synthesize the register block and check what was built.
+# Run it from the kit folder:   yosys -s synth/axil_regs.ys
+
+read_verilog rtl/axil_regs.v
+hierarchy -check -top axil_regs
+
+# Generic synthesis: gates, multiplexers and flip-flops, no particular FPGA.
+synth -top axil_regs
+
+# Stop with an error on a latch or a signal with two drivers.
+select -assert-none t:$_DLATCH*
+check -assert
+
+stat -top axil_regs
